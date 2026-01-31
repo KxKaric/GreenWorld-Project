@@ -1,0 +1,292 @@
+/* 基础变量设置 */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --accent-color: #ff0000; /* Nothing 经典的红色点缀 */
+    --border-color: #e0e0e0;
+    --dot-color: #cccccc;
+    --mono-font: 'Space Mono', monospace;
+    --sans-font: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--sans-font);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* 点阵背景装饰 - 模拟 Nothing 风格 */
+.dot-bg {
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* 导航头 */
+header {
+    padding: 40px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.team-brand {
+    font-family: var(--mono-font);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.team-brand span {
+    color: var(--accent-color);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin-left: 40px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--mono-font);
+}
+
+nav a:hover {
+    text-decoration: line-through;
+}
+
+/* 导航选中状态样式 */
+nav a.active {
+    text-decoration: underline;
+}
+
+/* 英雄板块 */
+.hero {
+    padding: 100px 40px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* 产品页英雄板块略窄一点 */
+.hero.hero-small {
+    padding: 60px 40px;
+}
+
+h1 {
+    font-family: var(--mono-font);
+    font-size: clamp(48px, 10vw, 120px);
+    line-height: 0.85;
+    text-transform: uppercase;
+    letter-spacing: -5px;
+}
+
+h1 span {
+    color: var(--accent-color);
+}
+
+/* 内容网格布局 */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    width: 100%;
+}
+
+.grid-item {
+    padding: 60px 40px;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.grid-item:last-child {
+    border-right: none;
+}
+
+.label {
+    display: block;
+    font-family: var(--mono-font);
+    font-size: 12px;
+    color: var(--accent-color);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+
+.content-text {
+    font-size: 20px;
+    max-width: 450px;
+    font-weight: 300;
+}
+
+/* 产品卡片样式 */
+.product-card {
+    transition: background 0.4s ease;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    background: #f5f5f5;
+}
+
+/* 当鼠标悬停在卡片上时，图片放大特效 */
+.product-card:hover .product-image {
+    transform: scale(1.08);
+}
+
+/* 图片/占位符容器修改 */
+.product-img-box {
+    width: 100%;
+    aspect-ratio: 1/1;
+    /* 改为黑色背景以完美衔接你提供的科技感图片 */
+    background: #000000; 
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    position: relative;
+    font-family: var(--mono-font);
+    /* 确保图片放大时不会溢出边框 */
+    overflow: hidden; 
+}
+
+/* 产品图片展示样式 */
+.product-image {
+    width: 100%;
+    height: 100%;
+    /* 保持比例并充满容器 */
+    object-fit: cover; 
+    display: block;
+    /* 添加过渡动画，0.5秒，使用高级贝塞尔曲线 */
+    transition: transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.product-img-box .placeholder-text {
+    opacity: 0.4;
+    color: #ffffff;
+}
+
+.product-img-box::after {
+    content: "GW-RECYCLE-2026";
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-family: var(--mono-font);
+    font-size: 8px;
+    opacity: 0.3;
+    color: #ffffff;
+}
+
+.product-card h3 {
+    font-family: var(--mono-font);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.price-tag {
+    font-family: var(--mono-font);
+    font-size: 18px;
+}
+
+.discount {
+    color: var(--accent-color);
+    font-size: 14px;
+    text-decoration: line-through;
+    margin-left: 10px;
+    opacity: 0.5;
+}
+
+/* 页脚基础布局 */
+footer {
+    padding: 80px 40px 40px 40px;
+    background: #000;
+    color: #fff;
+    font-family: var(--mono-font);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr auto; 
+    gap: 40px;
+    align-items: end;
+    border-bottom: 1px solid #333;
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-project-info {
+    text-align: left;
+}
+
+.footer-project-info p {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.footer-project-info .highlight {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* 右侧成员列表容器 */
+.member-list-container {
+    text-align: right;
+}
+
+.member-list-label {
+    margin-bottom: 15px;
+    color: rgba(255,255,255,0.3);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* 成员行：ID和Role对齐，无下划线 */
+.member-row {
+    display: grid;
+    grid-template-columns: 160px 130px 150px; 
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+.m-name { color: #fff; }
+.m-id { color: rgba(255, 255, 255, 0.5); }
+.m-role { 
+    color: var(--accent-color); 
+    text-align: right; 
+}
+
+.copyright {
+    font-size: 10px;
+    opacity: 0.4;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* 响应式适配 */
+@media (max-width: 800px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .member-row {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    .member-list-container {
+        text-align: left;
+    }
+    .m-role {
+        text-align: left;
+    }
+}
